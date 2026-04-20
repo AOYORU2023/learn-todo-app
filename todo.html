@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODOリスト</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 32px;
+      width: 100%;
+      max-width: 480px;
+      height: fit-content;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      color: #1a1a2e;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .input-row input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-row input:focus { border-color: #5c6bc0; }
+
+    .input-row button {
+      padding: 10px 18px;
+      background: #5c6bc0;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .input-row button:hover { background: #3f51b5; }
+
+    #task-list { list-style: none; }
+
+    #task-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 10px;
+      border-bottom: 1px solid #f0f0f0;
+      transition: background 0.15s;
+    }
+
+    #task-list li:last-child { border-bottom: none; }
+    #task-list li:hover { background: #fafafa; }
+
+    #task-list input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #5c6bc0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-text {
+      flex: 1;
+      font-size: 0.95rem;
+      color: #333;
+      word-break: break-word;
+    }
+
+    .task-text.done {
+      text-decoration: line-through;
+      color: #aaa;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #ccc;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .delete-btn:hover { color: #e53935; background: #fdecea; }
+
+    .empty {
+      text-align: center;
+      color: #bbb;
+      font-size: 0.9rem;
+      padding: 24px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>TODOリスト</h1>
+    <div class="input-row">
+      <input type="text" id="task-input" placeholder="タスクを入力..." maxlength="100">
+      <button onclick="addTask()">追加</button>
+    </div>
+    <ul id="task-list"></ul>
+    <p class="empty" id="empty-msg">タスクがありません</p>
+  </div>
+
+  <script>
+    const input = document.getElementById('task-input');
+    const list  = document.getElementById('task-list');
+    const empty = document.getElementById('empty-msg');
+
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+
+    function addTask() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      const li = document.createElement('li');
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.addEventListener('change', () => {
+        label.classList.toggle('done', checkbox.checked);
+      });
+
+      const label = document.createElement('span');
+      label.className = 'task-text';
+      label.textContent = text;
+
+      const del = document.createElement('button');
+      del.className = 'delete-btn';
+      del.textContent = '✕';
+      del.title = '削除';
+      del.addEventListener('click', () => {
+        li.remove();
+        updateEmpty();
+      });
+
+      li.append(checkbox, label, del);
+      list.appendChild(li);
+
+      input.value = '';
+      input.focus();
+      updateEmpty();
+    }
+
+    function updateEmpty() {
+      empty.style.display = list.children.length === 0 ? 'block' : 'none';
+    }
+
+    updateEmpty();
+  </script>
+</body>
+</html>
